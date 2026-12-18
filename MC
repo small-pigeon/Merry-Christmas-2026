@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas Learning & OD Team!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --scale: min(1, 90vw / 600);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #24513c, #102c20 85%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Playfair Display', serif;
+}
+
+.scene {
+  transform: scale(var(--scale));
+  z-index: 2;
+}
+
+.letter-image {
+  position: relative;
+  width: 600px;
+  height: 600px;
+  cursor: pointer;
+}
+
+.animated-mail {
+  position: absolute;
+  width: 100%;
+  height: 75%;
+  transition: transform 0.5s;
+}
+
+.body {
+  position: absolute;
+  bottom: 0;
+  border-style: solid;
+  border-width: 0 0 300px 600px;
+  border-color: transparent transparent #b52335 transparent;
+  z-index: 2;
+}
+
+.top-fold {
+  position: absolute;
+  top: 150px;
+  border-style: solid;
+  border-width: 150px 300px 0 300px;
+  transform-origin: 50% 0%;
+  transition: transform 0.5s 0.3s, z-index 0.2s 0.3s;
+  border-color: #8e1729 transparent transparent transparent;
+  z-index: 2;
+}
+
+.back-fold {
+  position: absolute;
+  bottom: 0;
+  width: 600px;
+  height: 300px;
+  background: #174b34;
+  z-index: 0;
+}
+
+.left-fold {
+  position: absolute;
+  bottom: 0;
+  border-style: solid;
+  border-width: 150px 0 150px 300px;
+  border-color: transparent transparent transparent #1d603e;
+  z-index: 2;
+}
+
+.letter {
+  position: absolute;
+  left: 60px;
+  bottom: 0;
+  width: 480px;
+  height: 200px;
+  background: #fffdf5;
+  z-index: 1;
+  overflow: hidden;
+  transition: height 0.5s, transform 0.5s;
+  padding: 40px 35px;
+  border: 2px solid #d6b45c;
+}
+
+.letter-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 30px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #b52335,
+    #b52335 12px,
+    #fffdf5 12px,
+    #fffdf5 24px,
+    #17603e 24px,
+    #17603e 36px,
+    #fffdf5 36px,
+    #fffdf5 48px
+  );
+}
+
+/* PREVIEW CONTENT */
+#preview h1 {
+  font-family: 'Pacifico', cursive;
+  color: #a51e31;
+  text-align: center;
+  font-size: 36px;
+  line-height: 1.3;
+  margin-top: 28px;
+}
+
+#preview p {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  color: #20563b;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* READ BUTTON */
+.read-btn {
+  display: block;
+  margin: 25px auto 0;
+  padding: 12px 30px;
+  font-family: 'Pacifico', cursive;
+  font-size: 23px;
+  color: #fffdf5;
+  background: linear-gradient(135deg, #a51e31, #c94045);
+  border: 2px solid #d6b45c;
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  transition: transform 0.2s;
+}
+
+.read-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* FULL MESSAGE */
+.message {
+  display: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #264c37;
+  white-space: pre-line;
+  text-align: center;
+  padding-top: 35px;
+}
+
+.message strong {
+  color: #a51e31;
+  font-size: 25px;
+}
+
+/* SHADOW */
+.shadow {
+  position: absolute;
+  top: 450px;
+  left: 50%;
+  width: 1200px;
+  height: 90px;
+  transform: translateX(-50%);
+  border-radius: 100%;
+  background: radial-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0));
+  transition: all 0.5s;
+}
+
+/* PEEK STATE */
+.letter-image.peek .animated-mail {
+  transform: translateY(150px);
+}
+
+.letter-image.peek .top-fold {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.letter-image.peek .letter {
+  height: 380px;
+  transform: translateY(-180px);
+}
+
+.letter-image.peek .shadow {
+  top: 600px;
+  width: 750px;
+}
+
+/* FULL OPEN STATE */
+.letter-image.fully-open .animated-mail {
+  transform: translateY(200px);
+}
+
+.letter-image.fully-open .letter {
+  height: 520px;
+  transform: translateY(-220px);
+  z-index: 5;
+}
+
+.letter-image.fully-open .shadow {
+  top: 620px;
+  width: 700px;
+}
+
+/* SPARKLES */
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #f5d778;
+  border-radius: 50%;
+  opacity: 0;
+  animation: sparkle 1.2s ease-out forwards;
+  z-index: 10;
+  pointer-events: none;
+}
+
+@keyframes sparkle {
+  0% { transform: scale(0); opacity: 0; }
+  40% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* FALLING SNOW */
+.snowflake {
+  position: fixed;
+  top: -30px;
+  color: white;
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 1;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-30px) translateX(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) translateX(70px) rotate(360deg);
+  }
+}
+
+/* FESTIVE BACKGROUND DECORATIONS */
+.decoration {
+  position: fixed;
+  color: #e7c66c;
+  opacity: 0.75;
+  font-size: 35px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.decoration.one {
+  top: 8%;
+  left: 10%;
+}
+
+.decoration.two {
+  top: 12%;
+  right: 10%;
+}
+
+.decoration.three {
+  bottom: 10%;
+  left: 12%;
+}
+
+.decoration.four {
+  bottom: 12%;
+  right: 12%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="decoration one">✦</div>
+<div class="decoration two">❄</div>
+<div class="decoration three">✧</div>
+<div class="decoration four">❄</div>
+
+<div class="scene">
+  <div class="letter-image" id="letter">
+
+    <div class="animated-mail">
+      <div class="back-fold"></div>
+
+      <div class="letter">
+        <div class="letter-border"></div>
+
+        <!-- PREVIEW CONTENT -->
+        <div id="preview">
+          <h1>Merry Christmas!</h1>
+          <p>To the best Learning and OD Team 🎄</p>
+          <button class="read-btn" id="readBtn">Read me 💌</button>
+        </div>
+
+        <!-- FULL MESSAGE -->
+        <div class="message" id="message">
+<strong>Merry Christmas to the best Learning and OD Team!</strong>
+
+🎄 ✨ 🎁 ✨ 🎄
+
+Thank you for all your hard work, dedication,
+support and teamwork throughout the year.
+
+From learning and development to digital,
+talent, inclusion and everything in between,
+we've achieved so much together!
+
+I hope you all have a wonderful Christmas,
+enjoy a well-deserved rest, and spend some
+quality time with those who matter most.
+
+Here's to another fantastic year ahead!
+
+<strong>With lots of festive wishes ❤️</strong>
+
+Your L&amp;OD Family 🎅
+        </div>
+      </div>
+
+      <div class="top-fold"></div>
+      <div class="body"></div>
+      <div class="left-fold"></div>
+    </div>
+
+    <div class="shadow"></div>
+  </div>
+</div>
+
+<script>
+const letterImage = document.getElementById('letter');
+const readBtn = document.getElementById('readBtn');
+const message = document.getElementById('message');
+const preview = document.getElementById('preview');
+
+let stage = 0;
+
+/* FESTIVE TA-DA SOUND */
+function playTaDa() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const now = ctx.currentTime;
+
+  [523, 659, 784, 1047].forEach((f, i) => {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+
+    o.frequency.value = f;
+    o.type = 'triangle';
+
+    g.gain.setValueAtTime(0.001, now + i * 0.08);
+    g.gain.exponentialRampToValueAtTime(0.15, now + i * 0.08 + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.4);
+
+    o.connect(g).connect(ctx.destination);
+    o.start(now + i * 0.08);
+    o.stop(now + i * 0.08 + 0.5);
+  });
+}
+
+/* GOLDEN SPARKLES */
+function sparkles() {
+  for (let i = 0; i < 35; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random() * 600 + 'px';
+    s.style.top = Math.random() * 300 + 'px';
+
+    letterImage.appendChild(s);
+
+    setTimeout(() => s.remove(), 1200);
+  }
+}
+
+/* FALLING SNOW */
+function createSnow() {
+  const symbols = ['❄', '❅', '❆', '•'];
+
+  for (let i = 0; i < 45; i++) {
+    const snow = document.createElement('div');
+    snow.className = 'snowflake';
+    snow.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+    snow.style.left = Math.random() * 100 + 'vw';
+    snow.style.fontSize = (Math.random() * 15 + 10) + 'px';
+    snow.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    snow.style.animationDelay = (Math.random() * 10) + 's';
+
+    document.body.appendChild(snow);
+  }
+}
+
+createSnow();
+
+/* CLICK ENVELOPE → PEEK */
+letterImage.addEventListener('click', () => {
+  if (stage !== 0) return;
+
+  stage = 1;
+  letterImage.classList.add('peek');
+
+  playTaDa();
+  sparkles();
+});
+
+/* CLICK READ → FULL OPEN */
+readBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+
+  if (stage !== 1) return;
+
+  stage = 2;
+
+  letterImage.classList.remove('peek');
+  letterImage.classList.add('fully-open');
+
+  preview.style.display = 'none';
+  message.style.display = 'block';
+
+  sparkles();
+});
+</script>
+
+</body>
+</html>
